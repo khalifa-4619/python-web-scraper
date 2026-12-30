@@ -16,6 +16,9 @@ def scrape_books(url=BASE_URL):
         response = requests.get(url, timeout=15)
         response.raise_for_status()
 
+        # Ensure correct character encoding
+        response.encoding = "utf-8"
+
         # Parse HTML content
         soup = BeautifulSoup(response.text, "html.parser")
 
