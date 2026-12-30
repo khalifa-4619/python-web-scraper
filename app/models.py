@@ -4,7 +4,6 @@ from app.database import Base
 
 
 class Book(Base):
-
     __tablename__ = "books"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -20,3 +19,5 @@ class Book(Base):
     availability = Column(Boolean, default=True)
 
     url = Column(String, unique=True, nullable=False)
+
+    image_url = Column(String, nullable=True)
